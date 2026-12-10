@@ -1,0 +1,18 @@
+{
+  "name": "sockscult-dhaka",
+  "version": "1.0.0",
+  "description": "SocksCult — Funky Socks, Premium Performance & Luxury Socks in Dhaka, Bangladesh",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "socks",
+    "ecommerce",
+    "dhaka",
+    "bangladesh",
+    "sockscult"
+  ],
+  "license": "MIT"
+}
