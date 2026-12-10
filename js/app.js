@@ -1658,18 +1658,10 @@
   }
 
   // ==================== ROUTER ====================
-  const routeHistory = [];
-  let navigatingBack = false;
-
   function renderRoute() {
     clearInterval(state.heroTimer);
     closeAllPopups();
     const rawHash = location.hash || '#/';
-    if (navigatingBack) {
-      navigatingBack = false;
-    } else if (routeHistory[routeHistory.length - 1] !== rawHash) {
-      routeHistory.push(rawHash);
-    }
     const [pathPart, queryPart] = rawHash.replace(/^#\/?/, '').split('?');
     const segments = pathPart.split('/').filter(Boolean);
     document.body.classList.toggle('has-sticky-bar', segments[0] === 'build-gift-box');
@@ -1734,18 +1726,17 @@
   }
 
   function bindGlobalUI() {
-    // Top-left Back button
-    const backBtn = document.getElementById('backBtn');
-    if (backBtn) {
-      backBtn.onclick = () => {
-        if (routeHistory.length > 1) {
-          routeHistory.pop();
-          navigatingBack = true;
-          window.history.back();
-        } else if (location.hash && location.hash !== '#/' && location.hash !== '#') {
+    // Top-left Home button
+    const homeBtn = document.getElementById('homeBtn');
+    if (homeBtn) {
+      homeBtn.onclick = (e) => {
+        e.preventDefault();
+        closeAllPopups();
+        if (location.hash === '#/' || location.hash === '' || location.hash === '#') {
+          renderHome();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
           location.hash = '#/';
-        } else if (window.history.length > 1) {
-          window.history.back();
         }
       };
     }
