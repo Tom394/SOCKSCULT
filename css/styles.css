@@ -242,6 +242,34 @@ button, input, select, textarea { font-family: inherit; }
 }
 .icon-btn:hover { color: var(--cyan-dark); transform: scale(1.06); }
 
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 13px 6px 10px;
+  border: 2px solid var(--black);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--black);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--black);
+  transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.back-btn:hover {
+  background: var(--cyan-light);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--black);
+}
+.back-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--black);
+}
+
 .brand-logo {
   display: inline-flex;
   align-items: center;
@@ -2666,6 +2694,9 @@ body.has-sticky-bar .toast-container {
 }
 
 @media (max-width: 560px) {
+  .header-left { gap: 6px; }
+  .back-btn { padding: 6px; }
+  .back-btn-label { display: none; }
   .brand-logo { font-size: 1.65rem; }
   .hero-slider { height: 370px; }
   .hero-copy { text-align: center; margin: 0 auto; }
